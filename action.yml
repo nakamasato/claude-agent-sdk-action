@@ -1,0 +1,228 @@
+name: "Claude Code Action with Claude Agent SDK"
+description: "Run Claude on GitHub events through the Claude Agent SDK."
+branding:
+  icon: "at-sign"
+  color: "orange"
+
+inputs:
+  trigger_phrase:
+    description: "Phrase that triggers a run from a comment (tag mode, not implemented yet)."
+    required: false
+    default: "@claude"
+  assignee_trigger:
+    description: "Assignee that triggers a run (tag mode, not implemented yet)."
+    required: false
+  label_trigger:
+    description: "Label that triggers a run (tag mode, not implemented yet)."
+    required: false
+    default: "claude"
+  base_branch:
+    description: "Base branch for new branches. Defaults to the repository default branch."
+    required: false
+  branch_prefix:
+    description: "Prefix for branches Claude creates (tag mode, not implemented yet)."
+    required: false
+    default: "claude/"
+  branch_name_template:
+    description: "Template for branch names (tag mode, not implemented yet)."
+    required: false
+  allowed_bots:
+    description: "Comma-separated bot usernames allowed to trigger the action, or * for all bots. Empty allows none."
+    required: false
+  allowed_non_write_users:
+    description: "Users without write access that may trigger the action (not implemented yet)."
+    required: false
+  allow_fork_prs:
+    description: "Whether to run on pull requests from forks (not implemented yet)."
+    required: false
+    default: "false"
+  restrict_untrusted_prs:
+    description: "Whether to restrict tools on pull requests from untrusted authors (not implemented yet)."
+    required: false
+    default: "true"
+  include_comments_by_actor:
+    description: "Only include comments by these actors (tag mode, not implemented yet)."
+    required: false
+  exclude_comments_by_actor:
+    description: "Exclude comments by these actors (tag mode, not implemented yet)."
+    required: false
+  prompt:
+    description: "Instructions for Claude. The action does nothing when this is empty."
+    required: false
+  settings:
+    description: "Claude Code settings as a JSON string or a path to a JSON file."
+    required: false
+  anthropic_api_key:
+    description: "Anthropic API key. Not needed for Bedrock, Vertex or Foundry."
+    required: false
+  claude_code_oauth_token:
+    description: "Claude Code OAuth token, as an alternative to anthropic_api_key."
+    required: false
+  anthropic_federation_rule_id:
+    description: "Workload identity federation rule ID (not implemented yet)."
+    required: false
+  anthropic_organization_id:
+    description: "Organization ID for workload identity federation (not implemented yet)."
+    required: false
+  anthropic_service_account_id:
+    description: "Service account ID for workload identity federation (not implemented yet)."
+    required: false
+  anthropic_workspace_id:
+    description: "Workspace ID for workload identity federation (not implemented yet)."
+    required: false
+  anthropic_oidc_audience:
+    description: "OIDC token audience for workload identity federation (not implemented yet)."
+    required: false
+  github_token:
+    description: "GitHub token used for git and the API. Defaults to the workflow token."
+    required: false
+  use_bedrock:
+    description: "Use Amazon Bedrock instead of the Anthropic API."
+    required: false
+    default: "false"
+  use_vertex:
+    description: "Use Google Vertex AI instead of the Anthropic API."
+    required: false
+    default: "false"
+  use_foundry:
+    description: "Use Microsoft Foundry instead of the Anthropic API."
+    required: false
+    default: "false"
+  claude_args:
+    description: "Extra CLI-style arguments, for example --allowedTools, --max-turns, --model, --mcp-config, --json-schema."
+    required: false
+  additional_permissions:
+    description: "Extra GitHub permissions to request (not implemented yet)."
+    required: false
+  use_sticky_comment:
+    description: "Reuse a single comment for results (not implemented yet)."
+    required: false
+    default: "false"
+  classify_inline_comments:
+    description: "Classify inline comments before posting (not implemented yet)."
+    required: false
+    default: "true"
+  use_commit_signing:
+    description: "Sign commits through the GitHub API (not implemented yet)."
+    required: false
+    default: "false"
+  ssh_signing_key:
+    description: "SSH private key for signing commits (not implemented yet)."
+    required: false
+  bot_id:
+    description: "GitHub user ID used for git commits. The default is the github-actions bot."
+    required: false
+    default: "41898282"
+  bot_name:
+    description: "GitHub username used for git commits."
+    required: false
+    default: "github-actions[bot]"
+  track_progress:
+    description: "Post a progress comment (tag mode, not implemented yet)."
+    required: false
+    default: "false"
+  include_fix_links:
+    description: 'Add "fix this" links to review feedback (not implemented yet).'
+    required: false
+    default: "true"
+  path_to_claude_code_executable:
+    description: "Path to a Claude Code executable. Defaults to the one bundled with the SDK."
+    required: false
+  path_to_bun_executable:
+    description: "Path to a Bun executable. Skips installing Bun."
+    required: false
+  display_report:
+    description: "Write Claude's final result to the job summary. The text is model output, so enable it only for trusted input."
+    required: false
+    default: "false"
+  show_full_output:
+    description: "Print every SDK message. This can expose secrets in public logs, so use it only for debugging."
+    required: false
+    default: "false"
+  plugins:
+    description: "Newline-separated Claude Code plugins to install (not implemented yet)."
+    required: false
+  plugin_marketplaces:
+    description: "Newline-separated plugin marketplace URLs (not implemented yet)."
+    required: false
+
+outputs:
+  conclusion:
+    description: "Result of the run: 'success' or 'failure'."
+    value: ${{ steps.run.outputs.conclusion }}
+  execution_file:
+    description: "Path to the JSON file with all SDK messages."
+    value: ${{ steps.run.outputs.execution_file }}
+  branch_name:
+    description: "Branch Claude created for this run, if any."
+    value: ${{ steps.run.outputs.branch_name }}
+  github_token:
+    description: "GitHub token the action used."
+    value: ${{ steps.run.outputs.github_token }}
+  structured_output:
+    description: "JSON with the structured output, when --json-schema is passed in claude_args."
+    value: ${{ steps.run.outputs.structured_output }}
+  session_id:
+    description: "Claude session ID, usable with --resume."
+    value: ${{ steps.run.outputs.session_id }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install Bun
+      if: inputs.path_to_bun_executable == ''
+      uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.4.4
+        token: ${{ inputs.github_token || github.token }}
+        no-cache: true
+
+    - name: Use custom Bun
+      if: inputs.path_to_bun_executable != ''
+      shell: bash
+      env:
+        PATH_TO_BUN_EXECUTABLE: ${{ inputs.path_to_bun_executable }}
+      run: echo "$(dirname "$PATH_TO_BUN_EXECUTABLE")" >> "$GITHUB_PATH"
+
+    - name: Install dependencies
+      shell: bash
+      run: cd "${GITHUB_ACTION_PATH}" && bun install --production
+
+    - name: Run Claude
+      id: run
+      shell: bash
+      run: exec bun --no-env-file run "${GITHUB_ACTION_PATH}/src/entrypoints/run.ts"
+      env:
+        PROMPT: ${{ inputs.prompt }}
+        BASE_BRANCH: ${{ inputs.base_branch }}
+        OVERRIDE_GITHUB_TOKEN: ${{ inputs.github_token }}
+        DEFAULT_WORKFLOW_TOKEN: ${{ github.token }}
+        ALLOWED_BOTS: ${{ inputs.allowed_bots }}
+        USE_COMMIT_SIGNING: ${{ inputs.use_commit_signing }}
+        SSH_SIGNING_KEY: ${{ inputs.ssh_signing_key }}
+        BOT_ID: ${{ inputs.bot_id }}
+        BOT_NAME: ${{ inputs.bot_name }}
+        CLAUDE_ARGS: ${{ inputs.claude_args }}
+        INPUT_SETTINGS: ${{ inputs.settings }}
+        INPUT_SHOW_FULL_OUTPUT: ${{ inputs.show_full_output }}
+        DISPLAY_REPORT: ${{ inputs.display_report }}
+        PATH_TO_CLAUDE_CODE_EXECUTABLE: ${{ inputs.path_to_claude_code_executable }}
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic_api_key || env.ANTHROPIC_API_KEY }}
+        CLAUDE_CODE_OAUTH_TOKEN: ${{ inputs.claude_code_oauth_token || env.CLAUDE_CODE_OAUTH_TOKEN }}
+        CLAUDE_CODE_USE_BEDROCK: ${{ inputs.use_bedrock == 'true' && '1' || '' }}
+        CLAUDE_CODE_USE_VERTEX: ${{ inputs.use_vertex == 'true' && '1' || '' }}
+        CLAUDE_CODE_USE_FOUNDRY: ${{ inputs.use_foundry == 'true' && '1' || '' }}
+        # A step's env: shadows the workflow's env:, so provider settings are forwarded explicitly.
+        ANTHROPIC_BASE_URL: ${{ env.ANTHROPIC_BASE_URL }}
+        ANTHROPIC_CUSTOM_HEADERS: ${{ env.ANTHROPIC_CUSTOM_HEADERS }}
+        ANTHROPIC_MODEL: ${{ env.ANTHROPIC_MODEL }}
+        AWS_REGION: ${{ env.AWS_REGION }}
+        AWS_ACCESS_KEY_ID: ${{ env.AWS_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ env.AWS_SECRET_ACCESS_KEY }}
+        AWS_SESSION_TOKEN: ${{ env.AWS_SESSION_TOKEN }}
+        AWS_BEARER_TOKEN_BEDROCK: ${{ env.AWS_BEARER_TOKEN_BEDROCK }}
+        ANTHROPIC_VERTEX_PROJECT_ID: ${{ env.ANTHROPIC_VERTEX_PROJECT_ID }}
+        CLOUD_ML_REGION: ${{ env.CLOUD_ML_REGION }}
+        GOOGLE_APPLICATION_CREDENTIALS: ${{ env.GOOGLE_APPLICATION_CREDENTIALS }}
+        ANTHROPIC_FOUNDRY_RESOURCE: ${{ env.ANTHROPIC_FOUNDRY_RESOURCE }}
+        ANTHROPIC_FOUNDRY_BASE_URL: ${{ env.ANTHROPIC_FOUNDRY_BASE_URL }}
