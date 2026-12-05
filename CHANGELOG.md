@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/nakamasato/claude-agent-sdk-action/compare/v0.2.0...v0.3.0) (2026-12-05)
+
+
+### Features
+
+* start runs from label_trigger and assignee_trigger ([#10](https://github.com/nakamasato/claude-agent-sdk-action/issues/10)) ([93780d1](https://github.com/nakamasato/claude-agent-sdk-action/commit/93780d1d5be39c54f2abe5c3f6e18e0b9c25e01c))
+
 ## [0.2.0](https://github.com/nakamasato/claude-agent-sdk-action/compare/v0.1.0...v0.2.0) (2026-12-05)
 
 
