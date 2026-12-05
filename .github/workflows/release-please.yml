@@ -6,15 +6,23 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
+      # Releases and PRs made with the workflow token don't start other workflows (CI) and
+      # need a repository setting that allows Actions to create PRs, so use the GitHub App.
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ secrets.GH_HELPER_CLIENT_ID }}
+          private-key: ${{ secrets.GH_HELPER_PRIVATE_KEY }}
+
       - uses: googleapis/release-please-action@v5
         id: release
         with:
+          token: ${{ steps.app-token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
