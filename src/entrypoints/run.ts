@@ -42,7 +42,9 @@ async function run() {
     const octokit = github.getOctokit(githubToken);
     // An explicit prompt selects agent mode; otherwise a mention starts tag mode
     if (context.inputs.prompt && isOtherLabelOrAssignee(context)) {
-      console.log("The label or assignee is not the configured trigger, so nothing to do.");
+      console.log(
+        "The label or assignee is not the configured trigger, so nothing to do.",
+      );
       return;
     }
     const trigger = context.inputs.prompt ? undefined : detectTrigger(context);

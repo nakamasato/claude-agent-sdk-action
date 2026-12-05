@@ -2,7 +2,10 @@ const pass = (s: string) =>
   s
     // GitHub hides everything after an unterminated comment too
     .replace(/<!--[\s\S]*?(?:--!?>|$)/g, "")
-    .replace(/[\u{200B}-\u{200D}\u{FEFF}\u{AD}\u{202A}-\u{202E}\u{2066}-\u{2069}]/gu, "")
+    .replace(
+      /[\u{200B}-\u{200D}\u{FEFF}\u{AD}\u{202A}-\u{202E}\u{2066}-\u{2069}]/gu,
+      "",
+    )
     .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]/g, "")
     .replace(/!\[[^\]]*\](?=[(\[])/g, "![]")
     .replace(/(\[[^\]]*\]\([^)\s]+)\s+(?:"[^"]*"|'[^']*')/g, "$1")

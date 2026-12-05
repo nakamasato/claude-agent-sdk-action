@@ -22,5 +22,7 @@ test("strips hidden attributes only inside tags", () => {
 });
 
 test("redacts GitHub tokens", () => {
-  expect(sanitizeContent("t=ghp_" + "a".repeat(36))).toBe("t=[REDACTED_GITHUB_TOKEN]");
+  expect(sanitizeContent("t=ghp_" + "a".repeat(36))).toBe(
+    "t=[REDACTED_GITHUB_TOKEN]",
+  );
 });

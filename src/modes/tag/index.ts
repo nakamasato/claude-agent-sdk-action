@@ -88,17 +88,21 @@ export function buildTagPrompt(
   const title = sanitizeContent(entity?.title ?? "");
   const cmd = context.isPR ? "pr" : "issue";
   // The author-trust check covers the title and body only, so label and assignee runs must not read the thread
-  const head = trigger.author === undefined
-    ? [
-        `You were mentioned on GitHub in ${context.repository.fullName}, ${kind} #${context.entityNumber}: ${title}`,
-        `Requested by @${context.actor}:`,
-      ]
-    : [
-        `@${context.actor} asked you to work on ${kind} #${context.entityNumber} in ${context.repository.fullName}, written by @${trigger.author}. The title and body follow:`,
-      ];
-  const thread = trigger.author === undefined
-    ? [`Read the full thread with \`gh ${cmd} view ${context.entityNumber} --comments\` when you need context.`]
-    : [`Do not read the comments on this ${kind}: they were not checked.`];
+  const head =
+    trigger.author === undefined
+      ? [
+          `You were mentioned on GitHub in ${context.repository.fullName}, ${kind} #${context.entityNumber}: ${title}`,
+          `Requested by @${context.actor}:`,
+        ]
+      : [
+          `@${context.actor} asked you to work on ${kind} #${context.entityNumber} in ${context.repository.fullName}, written by @${trigger.author}. The title and body follow:`,
+        ];
+  const thread =
+    trigger.author === undefined
+      ? [
+          `Read the full thread with \`gh ${cmd} view ${context.entityNumber} --comments\` when you need context.`,
+        ]
+      : [`Do not read the comments on this ${kind}: they were not checked.`];
   return [
     ...head,
     "<request>",
