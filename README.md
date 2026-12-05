@@ -12,7 +12,7 @@ This action runs Claude through the Agent SDK so that the monthly credits can be
 
 ## Goal
 
-Run Claude in a GitHub Actions workflow for any task, not only code review (for example PR review, issue triage, and implementing changes).
+Run Claude in a GitHub Actions workflow for any task, such as PR review, issue triage, and implementing changes.
 
 ## Planned usage
 
