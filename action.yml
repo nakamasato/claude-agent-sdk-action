@@ -6,7 +6,7 @@ branding:
 
 inputs:
   trigger_phrase:
-    description: "Phrase that triggers a run from a comment (tag mode, not implemented yet)."
+    description: "Phrase that starts a run when it appears in a new comment, review or issue and no prompt is given. See docs/tag-mode.md."
     required: false
     default: "@claude"
   assignee_trigger:
@@ -118,7 +118,7 @@ inputs:
     required: false
     default: "github-actions[bot]"
   track_progress:
-    description: "Post a progress comment (tag mode, not implemented yet)."
+    description: "Post a progress comment that updates while Claude works, also when a prompt is given. Always on for trigger phrase runs."
     required: false
     default: "false"
   include_fix_links:
@@ -194,6 +194,8 @@ runs:
       run: exec bun --no-env-file run "${GITHUB_ACTION_PATH}/src/entrypoints/run.ts"
       env:
         PROMPT: ${{ inputs.prompt }}
+        TRIGGER_PHRASE: ${{ inputs.trigger_phrase }}
+        TRACK_PROGRESS: ${{ inputs.track_progress }}
         BASE_BRANCH: ${{ inputs.base_branch }}
         OVERRIDE_GITHUB_TOKEN: ${{ inputs.github_token }}
         DEFAULT_WORKFLOW_TOKEN: ${{ github.token }}

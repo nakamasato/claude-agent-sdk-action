@@ -17,6 +17,8 @@ export type GitHubContext = {
   isPR: boolean;
   inputs: {
     prompt: string;
+    triggerPhrase: string;
+    trackProgress: boolean;
     baseBranch?: string;
     botId: string;
     botName: string;
@@ -46,6 +48,8 @@ export function parseGitHubContext(env = process.env): GitHubContext {
     isPR: Boolean(payload.pull_request ?? payload.issue?.pull_request),
     inputs: {
       prompt: env.PROMPT ?? "",
+      triggerPhrase: env.TRIGGER_PHRASE ?? "@claude",
+      trackProgress: env.TRACK_PROGRESS === "true",
       baseBranch: env.BASE_BRANCH || undefined,
       botId: env.BOT_ID || "41898282",
       botName: env.BOT_NAME || "github-actions[bot]",
