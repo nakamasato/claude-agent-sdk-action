@@ -2,7 +2,7 @@
 
 These inputs are accepted for compatibility but have no effect yet:
 
-- Tag mode: `assignee_trigger`, `label_trigger`, `use_sticky_comment`, `classify_inline_comments`, `include_fix_links`, `branch_prefix`, `branch_name_template`, `include_comments_by_actor`, `exclude_comments_by_actor`
+- Tag mode: `use_sticky_comment`, `classify_inline_comments`, `include_fix_links`, `branch_prefix`, `branch_name_template`, `include_comments_by_actor`, `exclude_comments_by_actor`
 - Trust checks: `allowed_non_write_users`, `allow_fork_prs`, `restrict_untrusted_prs`
 - Commit signing: `use_commit_signing`, `ssh_signing_key` (a warning is logged and commits stay unsigned)
 - `plugins`, `plugin_marketplaces`, `additional_permissions`
