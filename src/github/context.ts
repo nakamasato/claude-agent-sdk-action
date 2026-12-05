@@ -18,6 +18,8 @@ export type GitHubContext = {
   inputs: {
     prompt: string;
     triggerPhrase: string;
+    labelTrigger: string;
+    assigneeTrigger: string;
     trackProgress: boolean;
     baseBranch?: string;
     botId: string;
@@ -49,6 +51,8 @@ export function parseGitHubContext(env = process.env): GitHubContext {
     inputs: {
       prompt: env.PROMPT ?? "",
       triggerPhrase: env.TRIGGER_PHRASE ?? "@claude",
+      labelTrigger: env.LABEL_TRIGGER ?? "claude",
+      assigneeTrigger: env.ASSIGNEE_TRIGGER ?? "",
       trackProgress: env.TRACK_PROGRESS === "true",
       baseBranch: env.BASE_BRANCH || undefined,
       botId: env.BOT_ID || "41898282",

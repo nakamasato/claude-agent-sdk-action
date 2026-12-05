@@ -10,10 +10,10 @@ inputs:
     required: false
     default: "@claude"
   assignee_trigger:
-    description: "Assignee that triggers a run (tag mode, not implemented yet)."
+    description: "Username that starts a run when it is assigned to an issue or pull request and no prompt is given. See docs/tag-mode.md."
     required: false
   label_trigger:
-    description: "Label that triggers a run (tag mode, not implemented yet)."
+    description: "Label that starts a run when it is added to an issue or pull request and no prompt is given. See docs/tag-mode.md."
     required: false
     default: "claude"
   base_branch:
@@ -195,6 +195,8 @@ runs:
       env:
         PROMPT: ${{ inputs.prompt }}
         TRIGGER_PHRASE: ${{ inputs.trigger_phrase }}
+        LABEL_TRIGGER: ${{ inputs.label_trigger }}
+        ASSIGNEE_TRIGGER: ${{ inputs.assignee_trigger }}
         TRACK_PROGRESS: ${{ inputs.track_progress }}
         BASE_BRANCH: ${{ inputs.base_branch }}
         OVERRIDE_GITHUB_TOKEN: ${{ inputs.github_token }}

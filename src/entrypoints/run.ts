@@ -5,7 +5,12 @@ import { appendFile } from "fs/promises";
 import * as github from "@actions/github";
 import { parseGitHubContext } from "../github/context";
 import { ProgressTracker } from "../github/progress";
-import { assertWriteAccess, buildTagPrompt, detectTrigger } from "../modes/tag";
+import {
+  assertWriteAccess,
+  buildTagPrompt,
+  detectTrigger,
+  isOtherLabelOrAssignee,
+} from "../modes/tag";
 import { prepareAgentMode } from "../modes/agent";
 import { parseClaudeArgs } from "../../base-action/src/parse-sdk-options";
 import { validateEnvironmentVariables } from "../../base-action/src/validate-env";
@@ -36,6 +41,12 @@ async function run() {
 
     const octokit = github.getOctokit(githubToken);
     // An explicit prompt selects agent mode; otherwise a mention starts tag mode
+    if (context.inputs.prompt && isOtherLabelOrAssignee(context)) {
+      console.log(
+        "The label or assignee is not the configured trigger, so nothing to do.",
+      );
+      return;
+    }
     const trigger = context.inputs.prompt ? undefined : detectTrigger(context);
     if (!context.inputs.prompt && !trigger) {
       console.log(
@@ -44,7 +55,21 @@ async function run() {
       return;
     }
     if (trigger) {
-      await assertWriteAccess(octokit, context);
+      // A label or assignment points Claude at text its author wrote, so both people need write access; either failing is a quiet skip
+      if (trigger.author === undefined) {
+        await assertWriteAccess(octokit, context);
+      } else {
+        for (const user of [context.actor, trigger.author]) {
+          try {
+            await assertWriteAccess(octokit, context, user);
+          } catch (error) {
+            console.log(
+              `Skipping: ${error instanceof Error ? error.message : error}`,
+            );
+            return;
+          }
+        }
+      }
       context = {
         ...context,
         inputs: {
