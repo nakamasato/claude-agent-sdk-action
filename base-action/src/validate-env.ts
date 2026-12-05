@@ -30,8 +30,16 @@ export function validateEnvironmentVariables(env = process.env): void {
         "ANTHROPIC_FOUNDRY_RESOURCE or ANTHROPIC_FOUNDRY_BASE_URL is required for Foundry.",
       );
     }
-  } else if (!env.ANTHROPIC_API_KEY && !env.CLAUDE_CODE_OAUTH_TOKEN) {
-    errors.push("anthropic_api_key or claude_code_oauth_token is required.");
+  } else if (
+    !env.ANTHROPIC_API_KEY &&
+    !env.CLAUDE_CODE_OAUTH_TOKEN &&
+    !env.ANTHROPIC_AUTH_TOKEN
+  ) {
+    errors.push(
+      env.ANTHROPIC_FEDERATION_RULE_ID || env.ANTHROPIC_ORGANIZATION_ID
+        ? "Workload identity federation needs both anthropic_federation_rule_id and anthropic_organization_id."
+        : "anthropic_api_key, claude_code_oauth_token or workload identity federation is required.",
+    );
   }
 
   if (errors.length)
