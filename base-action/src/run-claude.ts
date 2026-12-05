@@ -21,7 +21,13 @@ export async function runClaude(
     options,
     hasJsonSchema,
     showFullOutput,
-  }: { options: Options; hasJsonSchema: boolean; showFullOutput: boolean },
+    onMessage,
+  }: {
+    options: Options;
+    hasJsonSchema: boolean;
+    showFullOutput: boolean;
+    onMessage?: (message: SDKMessage) => void;
+  },
 ): Promise<ClaudeRunResult> {
   const prompt = await readFile(promptFile, "utf-8");
   const messages: SDKMessage[] = [];
@@ -32,6 +38,7 @@ export async function runClaude(
   try {
     for await (const message of query({ prompt, options })) {
       messages.push(message);
+      onMessage?.(message);
       if (message.type === "system" && message.subtype === "init")
         sessionId = message.session_id;
       if (showFullOutput) console.log(JSON.stringify(message, null, 2));
