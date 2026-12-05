@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/nakamasato/claude-agent-sdk-action/compare/v0.1.0...v0.2.0) (2026-12-05)
+
+
+### Features
+
+* start runs from [@claude](https://github.com/claude) mentions with a live progress comment ([#8](https://github.com/nakamasato/claude-agent-sdk-action/issues/8)) ([072b8bd](https://github.com/nakamasato/claude-agent-sdk-action/commit/072b8bd77df879bc152321985debdadaa65e445e))
+
 ## 0.1.0 (2026-12-05)
 
 
