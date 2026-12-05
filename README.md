@@ -41,15 +41,7 @@ Input and output names follow [claude-code-action](https://github.com/anthropics
 
 See [Agent SDK or `claude -p`](docs/agent-sdk-vs-claude-p.md) for why this action uses the Agent SDK.
 
-## Not implemented yet
+## Docs
 
-These inputs are accepted for compatibility but have no effect yet:
-
-- Tag mode: `trigger_phrase`, `assignee_trigger`, `label_trigger`, `track_progress`, `use_sticky_comment`, `classify_inline_comments`, `include_fix_links`, `branch_prefix`, `branch_name_template`
-- Trust checks: `allowed_non_write_users`, `allow_fork_prs`, `restrict_untrusted_prs`
-- `plugins`, `plugin_marketplaces`, `additional_permissions`, workload identity federation (`anthropic_federation_rule_id` and related inputs)
-- Built-in GitHub MCP servers (bring your own with `--mcp-config` in `claude_args`)
-
-## Release
-
-Merging to `main` lets [release-please](https://github.com/googleapis/release-please) open a release PR from Conventional Commits. Merging that PR creates the tag and GitHub release, and moves the major tag (for example `v0`).
+- [Not implemented yet](docs/not-implemented.md)
+- [Release](docs/release.md)
