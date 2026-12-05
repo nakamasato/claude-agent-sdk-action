@@ -39,9 +39,8 @@ jobs:
 
 Input and output names follow [claude-code-action](https://github.com/anthropics/claude-code-action) so workflows can move over with few changes. The code is written from scratch on top of the Claude Agent SDK and shares no source with it.
 
-See [Agent SDK or `claude -p`](docs/agent-sdk-vs-claude-p.md) for why this action uses the Agent SDK.
-
 ## Docs
 
+- [Agent SDK or `claude -p`](docs/agent-sdk-vs-claude-p.md)
 - [Not implemented yet](docs/not-implemented.md)
 - [Release](docs/release.md)
