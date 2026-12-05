@@ -6,7 +6,7 @@ Claude Code Action with Claude Agent SDK: a GitHub Action that runs Claude on Gi
 
 ## Why
 
-Max, Ultra, and Team plans include monthly API credits, but runs started by the Claude Code GitHub Action don't use them. According to the [official FAQ](https://support.claude.com/en/articles/17154008), they "count as Claude Code usage, so API credits don't cover them". The credits do cover the Claude Agent SDK when it runs with an API key from a linked Claude Console organization.
+Max, Ultra, and Team plans include monthly API credits, but runs started by [claude-code-action](https://github.com/anthropics/claude-code-action) (the Claude Code GitHub Action) don't use them. According to the [official FAQ](https://support.claude.com/en/articles/17154008), they "count as Claude Code usage, so API credits don't cover them". The credits do cover the Claude Agent SDK when it runs with an API key from a linked Claude Console organization.
 
 This action runs Claude through the Agent SDK so that the monthly credits can be used in GitHub Actions.
 
