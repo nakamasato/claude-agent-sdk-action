@@ -1,4 +1,4 @@
-# claude-agent-sdk-code-action
+# claude-agent-sdk-action
 
 Claude Code Action with Claude Agent SDK: a GitHub Action that runs Claude on GitHub events through the [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview).
 
