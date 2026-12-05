@@ -43,4 +43,5 @@ Input and output names follow [claude-code-action](https://github.com/anthropics
 
 - [Agent SDK or `claude -p`](docs/agent-sdk-vs-claude-p.md)
 - [Not implemented yet](docs/not-implemented.md)
+- [Workload identity federation](docs/workload-identity-federation.md)
 - [Release](docs/release.md)

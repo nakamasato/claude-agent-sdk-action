@@ -8,6 +8,7 @@ import { parseClaudeArgs } from "../../base-action/src/parse-sdk-options";
 import { validateEnvironmentVariables } from "../../base-action/src/validate-env";
 import { escapeConsoleOutput } from "../../base-action/src/log";
 import { runClaude } from "../../base-action/src/run-claude";
+import { setupWorkloadIdentity } from "../../base-action/src/workload-identity";
 
 const SECRET_ENV = [
   "ANTHROPIC_API_KEY",
@@ -38,6 +39,7 @@ async function run() {
 
     const prepared = await prepareAgentMode({ context, githubToken });
     branchName = prepared.branchInfo.claudeBranch;
+    await setupWorkloadIdentity();
     validateEnvironmentVariables();
 
     const { options, hasJsonSchema } = parseClaudeArgs(prepared.claudeArgs);

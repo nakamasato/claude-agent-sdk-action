@@ -59,19 +59,19 @@ inputs:
     description: "Claude Code OAuth token, as an alternative to anthropic_api_key."
     required: false
   anthropic_federation_rule_id:
-    description: "Workload identity federation rule ID (not implemented yet)."
+    description: "Federation rule ID (fdrl_...). With anthropic_organization_id, authenticates by exchanging the job's GitHub OIDC token instead of an API key. Needs id-token: write."
     required: false
   anthropic_organization_id:
-    description: "Organization ID for workload identity federation (not implemented yet)."
+    description: "Anthropic organization UUID, used with anthropic_federation_rule_id."
     required: false
   anthropic_service_account_id:
-    description: "Service account ID for workload identity federation (not implemented yet)."
+    description: "Service account ID (svac_...) the rule acts as. Optional."
     required: false
   anthropic_workspace_id:
-    description: "Workspace ID for workload identity federation (not implemented yet)."
+    description: "Workspace ID (wrkspc_...). Needed when the rule covers more than one workspace."
     required: false
   anthropic_oidc_audience:
-    description: "OIDC token audience for workload identity federation (not implemented yet)."
+    description: "Audience of the GitHub OIDC token. Defaults to https://api.anthropic.com."
     required: false
   github_token:
     description: "GitHub token used for git and the API. Defaults to the workflow token."
@@ -209,6 +209,11 @@ runs:
         PATH_TO_CLAUDE_CODE_EXECUTABLE: ${{ inputs.path_to_claude_code_executable }}
         ANTHROPIC_API_KEY: ${{ inputs.anthropic_api_key || env.ANTHROPIC_API_KEY }}
         CLAUDE_CODE_OAUTH_TOKEN: ${{ inputs.claude_code_oauth_token || env.CLAUDE_CODE_OAUTH_TOKEN }}
+        ANTHROPIC_FEDERATION_RULE_ID: ${{ inputs.anthropic_federation_rule_id }}
+        ANTHROPIC_ORGANIZATION_ID: ${{ inputs.anthropic_organization_id }}
+        ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ inputs.anthropic_service_account_id }}
+        ANTHROPIC_WORKSPACE_ID: ${{ inputs.anthropic_workspace_id }}
+        ANTHROPIC_OIDC_AUDIENCE: ${{ inputs.anthropic_oidc_audience }}
         CLAUDE_CODE_USE_BEDROCK: ${{ inputs.use_bedrock == 'true' && '1' || '' }}
         CLAUDE_CODE_USE_VERTEX: ${{ inputs.use_vertex == 'true' && '1' || '' }}
         CLAUDE_CODE_USE_FOUNDRY: ${{ inputs.use_foundry == 'true' && '1' || '' }}
