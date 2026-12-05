@@ -3,7 +3,8 @@
     ".": {
       "release-type": "node",
       "package-name": "claude-agent-sdk-action",
-      "bump-minor-pre-major": true
+      "bump-minor-pre-major": true,
+      "initial-version": "0.1.0"
     }
   }
 }
